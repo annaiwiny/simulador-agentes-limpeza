@@ -3,11 +3,7 @@
 Trabalho final de Inteligencia Artificial - UFC Campus Crateus - Prof. Wellington Franco.
 
 **Integrantes:** 
-Anna Iwiny Alves Andrade - 540134
-Alycia Alves Andrade - 536593
-Cícero Artagnaldo Coelho Vale - 500660
-Érico Portela Viana Filho - 565539
-Maria Larissa Rodrigues do Nascimento - 554982
+Anna Iwiny Alves Andrade - 540134 | Alycia Alves Andrade - 536593 | Cícero Artagnaldo Coelho Vale - 500660 | Érico Portela Viana Filho - 565539 | Maria Larissa Rodrigues do Nascimento - 554982
   |  **Tema definido 4** - Simulador de agentes de limpeza
 
 
