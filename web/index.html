@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Simulador de agentes de limpeza</title>
+<style>
+ body { font-family: Verdana, Arial, sans-serif; font-size: 14px; margin: 0; color: #222; background: #f2f2f2; }
+ #topo { background: #2b3a4a; color: #fff; padding: 10px 20px; }
+ #topo h1 { font-size: 18px; margin: 0; font-weight: normal; }
+ #topo small { color: #c8d0d8; }
+ #pagina { padding: 14px 20px; max-width: 1200px; }
+ #aviso { background: #fff3c4; border: 1px solid #d8c36a; padding: 6px 10px; margin-bottom: 10px; display: none; }
+ .caixa { background: #fff; border: 1px solid #bbb; padding: 10px 12px; margin-bottom: 12px; }
+ .caixa h2 { font-size: 14px; margin: 0 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #ddd; }
+ table.form td { padding: 3px 10px 3px 0; vertical-align: middle; }
+ input, select, button { font-family: inherit; font-size: 13px; }
+ input[type=number] { width: 80px; }
+ button { padding: 3px 10px; background: #e6e6e6; border: 1px solid #888; cursor: pointer; }
+ button:hover { background: #d8d8d8; }
+ #erro { color: #a00000; font-weight: bold; min-height: 18px; margin-bottom: 6px; }
+ .area { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; }
+ canvas { border: 1px solid #444; background: #fff; display: block; }
+ .titulo-canvas { font-weight: bold; margin-bottom: 3px; }
+ .titulo-canvas span { font-weight: normal; color: #555; }
+ table.dados { border-collapse: collapse; font-size: 12px; }
+ table.dados td, table.dados th { border: 1px solid #aaa; padding: 3px 7px; text-align: right; white-space: nowrap; }
+ table.dados th { background: #e8e8e8; }
+ table.dados td.esq, table.dados th.esq { text-align: left; }
+ .leg { font-size: 12px; line-height: 1.9; }
+ .leg i { display: inline-block; width: 12px; height: 12px; border: 1px solid #555; vertical-align: middle; margin-right: 5px; }
+ #status td { padding: 2px 14px 2px 0; }
+ #status td:first-child { color: #555; }
+ #explicacao { margin: 6px 0 0 18px; padding: 0; }
+ #explicacao li { margin-bottom: 3px; }
+ #saida { overflow: auto; max-height: 420px; }
+ a { color: #1a4f8b; }
+</style>
+</head>
+<body>
+<div id="topo">
+ <h1>Simulador de agentes de limpeza</h1>
+ <small>Trabalho final de Inteligência Artificial - Projeto 4</small>
+</div>
+<div id="pagina">
+
+<div id="aviso">Modo de teste: os mapas são SINTÉTICOS, não os mapas oficiais do Moving AI Lab. Não use estes resultados na entrega.</div>
+<div id="erro"></div>
+
+<div class="caixa">
+ <h2>1. Configurar</h2>
+ <table class="form"><tr>
+  <td>Mapa</td><td><select id="mapa"></select></td>
+  <td>Agente</td><td><select id="agente">
+    <option value="reativo">Reativo simples</option>
+    <option value="memoria">Baseado em modelo (memória + BFS)</option></select></td>
+  <td>Energia inicial</td><td><input type="number" id="energia" value="500" min="1"></td>
+ </tr><tr>
+  <td>Semente do ambiente</td><td><input type="number" id="sem_amb" value="0"></td>
+  <td>Semente da política</td><td><input type="number" id="sem_pol" placeholder="1000+amb"></td>
+  <td></td><td><button onclick="carregar()">Carregar cenário</button></td>
+ </tr></table>
+</div>
+
+<div class="caixa">
+ <h2>2. Executar</h2>
+ <button onclick="executar()">Executar</button>
+ <button onclick="pausar()">Pausar</button>
+ <button onclick="passo()">Avançar 1 passo</button>
+ <button onclick="carregar()">Reiniciar</button>
+ &nbsp; Velocidade:
+ <select id="vel"><option value="400">lenta</option><option value="100" selected>média</option><option value="15">rápida</option></select>
+ <div style="margin-top:10px">
+  <table id="status"><tr>
+   <td>Energia</td><td id="s_en">-</td><td>Passos</td><td id="s_pa">-</td>
+   <td>Movimentos</td><td id="s_mo">-</td><td>Sujeiras removidas</td><td id="s_re">-</td>
+   <td>Situação</td><td id="s_si">nenhum cenário carregado</td>
+  </tr></table>
+ </div>
+</div>
+
+<div class="caixa">
+ <div class="area">
+  <div>
+   <div class="titulo-canvas">Ambiente real <span>(o agente não vê isto)</span></div>
+   <canvas id="real" width="448" height="448"></canvas>
+  </div>
+  <div>
+   <div class="titulo-canvas">Conhecimento do agente <span>(o que ele sabe até agora)</span></div>
+   <canvas id="conh" width="448" height="448"></canvas>
+  </div>
+  <div class="leg">
+   <b>Ambiente real</b><br>
+   <i style="background:#333"></i>parede<br>
+   <i style="background:#fff"></i>livre<br>
+   <i style="background:#9a5b22"></i>sujeira<br>
+   <i style="background:#1f4fd8"></i>agente<br>
+   <b>Conhecimento</b><br>
+   <i style="background:#bdbdbd"></i>desconhecido<br>
+   <i style="background:#333"></i>parede conhecida<br>
+   <i style="background:#e4ecf7"></i>livre, ainda não visitada<br>
+   <i style="background:#fff"></i>visitada<br>
+   <i style="background:#9fd4a0"></i>onde limpou<br>
+   <i style="background:#d33"></i>destino do plano
+  </div>
+ </div>
+</div>
+
+<div class="caixa" id="cx_res" style="display:none">
+ <h2>3. Resultado desta execução</h2>
+ <ul id="explicacao"></ul>
+</div>
+
+<div class="caixa">
+ <h2>4. Histórico e experimento</h2>
+ <button onclick="historico()">Ver histórico</button>
+ <button onclick="salvar()">Salvar esta execução</button>
+ <a href="/api/exportar">Exportar histórico (CSV)</a>
+ &nbsp;|&nbsp;
+ <button onclick="experimento()">Rodar os 25 cenários (reativo e memória)</button>
+ <div id="saida" style="margin-top:8px"></div>
+</div>
+
+</div>
+<script>
+let timer = null, grade = null, N = 32, T = 14, total = 0;
+const $ = id => document.getElementById(id);
+const MOTIVOS = {energia_esgotada: "fim: energia esgotada", agente_parou: "fim: o agente parou"};
+function erro(m) { $("erro").textContent = m || ""; }
+async function api(url, corpo) {
+  const r = await fetch(url, corpo ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.erro || "Erro inesperado.");
+  return j;
+}
+async function iniciar() {
+  try {
+    const j = await api("/api/mapas");
+    $("mapa").innerHTML = j.mapas.map(m => `<option>${m}</option>`).join("");
+    $("energia").value = j.energia;
+    if (j.teste) $("aviso").style.display = "block";
+  } catch (e) { erro(e.message); }
+}
+async function carregar() {
+  pausar(); erro(""); $("cx_res").style.display = "none";
+  try {
+    const j = await api("/api/novo", {mapa: $("mapa").value, agente: $("agente").value,
+      energia: $("energia").value, sem_amb: $("sem_amb").value, sem_pol: $("sem_pol").value});
+    grade = j.grade; N = grade.length; T = 448 / N; total = j.sujeira_total;
+    desenhar(j.inicial);
+  } catch (e) { erro(e.message); }
+}
+function cel(ctx, l, c, cor) { ctx.fillStyle = cor; ctx.fillRect(c * T, l * T, Math.ceil(T), Math.ceil(T)); }
+function desenhar(s) {
+  const a = $("real").getContext("2d"), b = $("conh").getContext("2d");
+  const cores = {"?": "#bdbdbd", "#": "#333", ".": "#e4ecf7", "v": "#fff", "L": "#9fd4a0"};
+  for (let l = 0; l < N; l++) for (let c = 0; c < N; c++) {
+    cel(a, l, c, grade[l][c] === "#" ? "#333" : "#fff");
+    cel(b, l, c, cores[s.conhecimento[l][c]]);
+  }
+  s.sujeira.forEach(([l, c]) => cel(a, l, c, "#9a5b22"));
+  if (s.alvo) cel(b, s.alvo[0], s.alvo[1], "#d33");
+  cel(a, s.pos[0], s.pos[1], "#1f4fd8"); cel(b, s.pos[0], s.pos[1], "#1f4fd8");
+  $("s_en").textContent = s.energia; $("s_pa").textContent = s.passos; $("s_mo").textContent = s.movimentos;
+  $("s_re").textContent = s.removida + " de " + total;
+  $("s_si").textContent = s.terminou ? MOTIVOS[s.motivo] + (s.salvo ? " (salvo no histórico)" : "") : "em andamento";
+  if (s.terminou && s.explicacao) {
+    $("explicacao").innerHTML = s.explicacao.map(t => `<li>${t}</li>`).join("");
+    $("cx_res").style.display = "block";
+  }
+}
+async function passo() {
+  try { const s = await api("/api/passo", {n: 1}); desenhar(s); return s; }
+  catch (e) { erro(e.message); pausar(); }
+}
+function executar() {
+  if (timer) return; erro("");
+  timer = setInterval(async () => { const s = await passo(); if (s && s.terminou) pausar(); }, +$("vel").value);
+}
+function pausar() { clearInterval(timer); timer = null; }
+async function salvar() {
+  try { await api("/api/salvar", {}); erro(""); $("s_si").textContent += " - salva"; } catch (e) { erro(e.message); }
+}
+async function historico() {
+  try {
+    const j = await api("/api/historico");
+    const cols = ["id", "data_hora", "origem", "mapa", "agente", "energia_inicial", "semente_ambiente", "semente_politica", "sujeira_alcancavel", "sujeira_removida", "movimentos", "energia_gasta", "cobertura", "motivo_fim"];
+    $("saida").innerHTML = j.linhas.length ? "<table class='dados'><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>" +
+      j.linhas.slice(0, 50).map(l => "<tr>" + cols.map(c => `<td>${l[c] ?? ""}</td>`).join("") + "</tr>").join("") + "</table><p>Mostrando as 50 execuções mais recentes; o CSV exportado traz todas.</p>"
+      : "Nenhuma execução salva ainda.";
+  } catch (e) { erro(e.message); }
+}
+async function experimento() {
+  erro(""); $("saida").textContent = "Executando 25 cenários para cada agente...";
+  try {
+    const j = await api("/api/experimento", {energia: $("energia").value});
+    const ms = ["sujeira_removida", "movimentos", "energia_gasta", "cobertura", "taxa_limpeza"];
+    $("saida").innerHTML = "<p>Média (desvio-padrão) nos 25 cenários. Arquivos salvos em: " + j.pasta + "</p>" +
+      "<table class='dados'><tr><th class='esq'>agente</th>" + ms.map(m => `<th>${m}</th>`).join("") + "</tr>" +
+      Object.entries(j.resumo).map(([a, d]) => `<tr><td class='esq'>${a}</td>` + ms.map(m => `<td>${d[m][0]} (${d[m][1]})</td>`).join("") + "</tr>").join("") + "</table>" +
+      "<p><img src='/api/grafico?" + Date.now() + "' alt='' style='max-width:720px;border:1px solid #aaa' onerror='this.style.display=\"none\"'></p>";
+  } catch (e) { erro(e.message); $("saida").textContent = ""; }
+}
+iniciar();
+</script>
+</body>
+</html>
