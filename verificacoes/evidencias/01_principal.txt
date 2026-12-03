@@ -1,0 +1,31 @@
+Gerado em 2026-12-02T22:31:33
+
+Mapa maze512-1-0, agente memoria, energia 500, semente 0
+
+mapa: maze512-1-0
+agente: memoria
+energia_inicial: 500
+semente_ambiente: 0
+semente_politica: 1000
+sujeira_removida: 49
+movimentos: 451
+limpezas: 49
+tentativas_bloqueadas: 0
+energia_gasta: 500
+passos: 500
+motivo_fim: energia_esgotada
+celulas_livres: 503
+celulas_alcancaveis: 427
+sujeira_total: 101
+sujeira_alcancavel: 90
+cobertura: 0.5738
+taxa_limpeza: 0.5444
+
+Explicacao exibida na interface:
+- A execucao terminou porque a energia acabou (500 de 500 unidades gastas).
+- O agente baseado em modelo (memoria + BFS) removeu 49 sujeiras. Havia 101 no mapa, das quais 90 estavam em areas alcancaveis a partir da posicao inicial.
+- 11 sujeira(s) ficam em areas isoladas por paredes e nao podiam ser removidas por nenhum agente.
+- Cobertura: 57.4% das celulas alcancaveis foram visitadas (451 movimentos, 49 limpezas, 0 tentativas contra parede).
+- Faltaram 41 sujeira(s) alcancaveis: a energia nao foi suficiente para explorar tudo (caso de falha por energia insuficiente).
+
+(Tirar tambem um print da interface com esta execucao.)

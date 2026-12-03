@@ -1,0 +1,3 @@
+agente,n_cenarios,sujeira_removida_media,movimentos_media,energia_gasta_media,cobertura_media,taxa_limpeza_media,sujeira_removida_dp,movimentos_dp,energia_gasta_dp,cobertura_dp,taxa_limpeza_dp
+reativo,25,5.92,494.08,500,0.128,0.1,2.783,2.783,0.0,0.056,0.053
+memoria,25,49.6,435.76,485.36,0.83,0.827,8.708,17.232,20.147,0.162,0.174

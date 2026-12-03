@@ -1,0 +1,4 @@
+Gerado em 2026-12-02T22:31:33
+
+Pasta de mapas vazia simulada.
+mensagem exibida na interface: Nenhum mapa encontrado em 'C:\Users\annai\AppData\Local\Temp\tmplxon8cit'. Rode: python scripts/baixar_mapas.py (ou, so para teste offline: python scripts/gerar_mapas_teste.py).

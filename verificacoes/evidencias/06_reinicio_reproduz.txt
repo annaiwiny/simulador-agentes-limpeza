@@ -1,0 +1,10 @@
+Gerado em 2026-12-02T22:31:33
+
+test_reiniciar_reproduz_cenario (tests.test_aceitacao.TestAmbiente.test_reiniciar_reproduz_cenario) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK
+RESULTADO: OK
+

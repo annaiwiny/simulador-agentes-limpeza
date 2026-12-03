@@ -1,12 +1,13 @@
 """Baixa maze512-1-0 ... maze512-1-4 do Moving AI Lab, calcula SHA-256 e gera o registro para o DADOS.md.
 Uso: python scripts/baixar_mapas.py"""
-import sys, hashlib, datetime, urllib.request
+import sys, io, zipfile, hashlib, datetime, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config import MAPAS_DIR, NOMES_MAPAS_OFICIAIS, RAIZ
 from src.mapa import ler_linhas, carregar_recorte, CHARS_LIVRES
 
-URLS = ["https://movingai.com/benchmarks/maze/{n}.map", "https://www.movingai.com/benchmarks/maze/{n}.map"]
+URLS = ["https://www.movingai.com/benchmarks/maze/{n}.map.zip", "https://movingai.com/benchmarks/maze/{n}.map.zip",
+        "https://www.movingai.com/benchmarks/maze/{n}.map"]
 
 
 def baixar(nome):
@@ -18,6 +19,13 @@ def baixar(nome):
         try:
             with urllib.request.urlopen(url, timeout=30) as r:
                 dados = r.read()
+            if dados[:2] == b"PK":      # o site entrega .map.zip: extrai o .map de dentro
+                with zipfile.ZipFile(io.BytesIO(dados)) as z:
+                    nomes = [x for x in z.namelist() if x.endswith(".map")]
+                    dados = z.read(nomes[0]) if nomes else b""
+            if not dados.lstrip().lower().startswith(b"type octile"):
+                print(f"  {url}: a resposta NAO e um mapa (provavel pagina de erro/bloqueio); ignorada.")
+                continue
             destino.write_bytes(dados)
             return destino, url
         except Exception as e:
@@ -35,7 +43,12 @@ if __name__ == "__main__":
         print("Mapa", n)
         caminho, url = baixar(n)
         bruto = caminho.read_bytes()
-        h, w, corpo = ler_linhas(caminho)
+        try:
+            h, w, corpo = ler_linhas(caminho)
+        except Exception as e:
+            raise SystemExit(f"O arquivo {caminho} nao e um mapa valido ({e}).\n"
+                             "Apague-o e baixe manualmente em https://www.movingai.com/benchmarks/maze/index.html "
+                             "(coluna Map), clicando com o botao direito no link > Salvar link como.")
         livres_total = sum(ch in CHARS_LIVRES for l in corpo for ch in l[:w])
         recorte = carregar_recorte(caminho)
         linhas.append(f"| {n}.map | {url or 'ja existia localmente'} | {hoje} | {len(bruto)} | "

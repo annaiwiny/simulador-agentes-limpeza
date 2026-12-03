@@ -1,0 +1,31 @@
+Gerado em 2026-12-02T21:49:50  (MAPAS SINTETICOS - nao usar na entrega)
+
+Mapa maze-teste-0, agente memoria, energia 500, semente 0
+
+mapa: maze-teste-0
+agente: memoria
+energia_inicial: 500
+semente_ambiente: 0
+semente_politica: 1000
+sujeira_removida: 74
+movimentos: 426
+limpezas: 74
+tentativas_bloqueadas: 0
+energia_gasta: 500
+passos: 500
+motivo_fim: energia_esgotada
+celulas_livres: 446
+celulas_alcancaveis: 443
+sujeira_total: 89
+sujeira_alcancavel: 88
+cobertura: 0.8104
+taxa_limpeza: 0.8409
+
+Explicacao exibida na interface:
+- A execucao terminou porque a energia acabou (500 de 500 unidades gastas).
+- O agente baseado em modelo (memoria + BFS) removeu 74 sujeiras. Havia 89 no mapa, das quais 88 estavam em areas alcancaveis a partir da posicao inicial.
+- 1 sujeira(s) ficam em areas isoladas por paredes e nao podiam ser removidas por nenhum agente.
+- Cobertura: 81.0% das celulas alcancaveis foram visitadas (426 movimentos, 74 limpezas, 0 tentativas contra parede).
+- Faltaram 14 sujeira(s) alcancaveis: a energia nao foi suficiente para explorar tudo (caso de falha por energia insuficiente).
+
+(Tirar tambem um print da interface com esta execucao.)

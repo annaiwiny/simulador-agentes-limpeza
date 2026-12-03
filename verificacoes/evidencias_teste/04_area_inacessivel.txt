@@ -1,0 +1,28 @@
+Gerado em 2026-12-02T21:49:50  (MAPAS SINTETICOS - nao usar na entrega)
+
+Cenarios (agente memoria) em que celulas_alcancaveis < celulas_livres:
+maze-teste-0 sem=0: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=88
+maze-teste-0 sem=1: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=88
+maze-teste-0 sem=2: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-0 sem=3: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=87
+maze-teste-0 sem=4: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-1 sem=0: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=88
+maze-teste-1 sem=1: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-1 sem=2: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=88
+maze-teste-1 sem=3: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-1 sem=4: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-2 sem=0: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-2 sem=1: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-2 sem=2: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-2 sem=3: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=88
+maze-teste-2 sem=4: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=87
+maze-teste-3 sem=0: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-3 sem=1: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-3 sem=2: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=87
+maze-teste-3 sem=3: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=88
+maze-teste-3 sem=4: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-4 sem=0: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-4 sem=1: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-4 sem=2: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=88
+maze-teste-4 sem=3: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89
+maze-teste-4 sem=4: livres=446 alcancaveis=443 sujeira_total=89 sujeira_alcancavel=89

@@ -1,0 +1,6 @@
+Gerado em 2026-12-02T21:49:50  (MAPAS SINTETICOS - nao usar na entrega)
+
+energia='0': erro exibido -> A energia inicial deve ser pelo menos 1.
+energia='': erro exibido -> Energia e sementes devem ser numeros inteiros.
+energia='-5': erro exibido -> A energia inicial deve ser pelo menos 1.
+energia='abc': erro exibido -> Energia e sementes devem ser numeros inteiros.

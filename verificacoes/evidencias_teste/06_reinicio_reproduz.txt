@@ -1,0 +1,10 @@
+Gerado em 2026-12-02T21:49:50  (MAPAS SINTETICOS - nao usar na entrega)
+
+test_reiniciar_reproduz_cenario (tests.test_aceitacao.TestAmbiente.test_reiniciar_reproduz_cenario) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+RESULTADO: OK
+

@@ -1,0 +1,4 @@
+Gerado em 2026-12-02T21:49:50  (MAPAS SINTETICOS - nao usar na entrega)
+
+Pasta de mapas vazia simulada.
+mensagem exibida na interface: Nenhum mapa encontrado em 'C:\Users\annai\AppData\Local\Temp\tmp0o6l8978'. Rode: python scripts/baixar_mapas.py (ou, so para teste offline: python scripts/gerar_mapas_teste.py).

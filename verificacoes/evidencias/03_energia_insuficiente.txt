@@ -1,0 +1,8 @@
+Gerado em 2026-12-02T22:31:33
+
+Mapa maze512-1-0, energia 20, semente 0
+
+reativo: motivo_fim=energia_esgotada energia_gasta=20 cobertura=0.0094 removida=1 de 90 alcancaveis
+memoria: motivo_fim=energia_esgotada energia_gasta=20 cobertura=0.0351 removida=4 de 90 alcancaveis
+
+(Tirar tambem um print da interface.)

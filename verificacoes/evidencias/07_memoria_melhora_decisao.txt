@@ -1,0 +1,6 @@
+Gerado em 2026-12-02T22:31:33
+
+Mapa sintetico em pente (corredor com 7 ramos sem saida), energia 150
+reativo  removida=  5 de 7 alcancaveis | cobertura=0.76 | energia_gasta=150 | fim=energia_esgotada
+memoria  removida=  7 de 7 alcancaveis | cobertura=1.00 | energia_gasta=70 | fim=agente_parou
+
