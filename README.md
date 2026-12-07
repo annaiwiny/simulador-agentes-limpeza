@@ -14,7 +14,7 @@ sua posicao, a sujeira da celula atual e se as 4 vizinhas sao obstaculos.
 Publico-alvo: estudantes/professor de IA (prototipo academico).
 
 ## Tecnicas
-- **Agente reativo simples**: limpa se ha sujeira, senao anda numa direcao livre aleatoria.
+- **Agente reativo simples**: limpa se há sujeira, senão anda numa direção livre aleatoria.
 - **Agente baseado em modelo e objetivo**: memoria de celulas observadas/visitadas e **BFS** (implementada
   pela equipe, `src/busca.py`) ate a fronteira de exploracao mais proxima.
 - Avaliador separado (`src/avaliador.py`) calcula sujeira alcancavel e cobertura; os agentes nunca o acessam.
