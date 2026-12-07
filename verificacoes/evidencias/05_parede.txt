@@ -1,9 +1,9 @@
-Gerado em 2026-12-02T22:31:33
+Gerado em 2026-12-07T17:25:38
 
 test_movimento_bloqueado_nao_atravessa_parede (tests.test_aceitacao.TestAmbiente.test_movimento_bloqueado_nao_atravessa_parede) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.000s
+Ran 1 test in 0.001s
 
 OK
 RESULTADO: OK
