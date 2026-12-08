@@ -1,4 +1,4 @@
-Gerado em 2026-12-07T17:25:38
+Gerado em 2026-12-08T00:14:43
 
 Pasta de mapas vazia simulada.
-mensagem exibida na interface: Nenhum mapa encontrado em 'C:\Users\annai\AppData\Local\Temp\tmpeuiigfr3'. Rode: python scripts/baixar_mapas.py (ou, so para teste offline: python scripts/gerar_mapas_teste.py).
+mensagem exibida na interface: Nenhum mapa encontrado em 'C:\Users\alyci\AppData\Local\Temp\tmp01kax6xd'. Rode: python scripts/baixar_mapas.py (ou, so para teste offline: python scripts/gerar_mapas_teste.py).

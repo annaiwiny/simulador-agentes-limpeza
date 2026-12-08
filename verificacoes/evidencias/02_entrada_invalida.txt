@@ -1,4 +1,4 @@
-Gerado em 2026-12-07T17:25:38
+Gerado em 2026-12-08T00:14:43
 
 energia='0': erro exibido -> A energia inicial deve ser pelo menos 1.
 energia='': erro exibido -> Energia e sementes devem ser numeros inteiros.

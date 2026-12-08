@@ -1,4 +1,4 @@
-Gerado em 2026-12-07T17:25:38
+Gerado em 2026-12-08T00:14:43
 
 Cenarios (agente memoria) em que celulas_alcancaveis < celulas_livres:
 maze512-1-0 sem=0: livres=503 alcancaveis=427 sujeira_total=101 sujeira_alcancavel=90

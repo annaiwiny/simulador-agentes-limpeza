@@ -1,9 +1,9 @@
-Data: 2026-12-07T17:25:28
-Python: 3.13.1
-Sistema: Windows-11-10.0.26200-SP0
+Data: 2026-12-08T00:14:38
+Python: 3.11.9
+Sistema: Windows-10-10.0.26200-SP0
 Maquina: AMD64
 Energia inicial: 500
 Sementes do ambiente: [0, 1, 2, 3, 4]
 Semente da politica: 1000 + semente do ambiente
-Mapas: C:\Users\annai\Documents\MINHA PASTA\FACULDADE\ATIVIDADES - MATERIAS\IA\projeto4-agentes-limpeza\projeto4-agentes-limpeza\data\maps
+Mapas: C:\Users\alyci\Downloads\simulador-agentes-limpeza\data\maps
 MODO_TESTE (mapas sinteticos): False
